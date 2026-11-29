@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашние задания по курсу Искусственный Интеллект</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7b8cde;
+            margin-bottom: 40px;
+            font-size: 2em;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .homework-item {
+            background-color: #16213e;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .homework-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .homework-header:hover {
+            background-color: #1f2d4a;
+        }
+
+        .homework-title {
+            font-size: 1.3em;
+            color: #a8b2d1;
+            font-weight: 500;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #7b8cde;
+            transition: transform 0.3s ease;
+        }
+
+        .homework-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 25px;
+        }
+
+        .homework-content.active {
+            max-height: 2000px;
+            padding: 20px 25px 25px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #7b8cde;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        ol {
+            list-style-position: inside;
+            padding-left: 10px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: #ccd6f6;
+        }
+
+        .tip-box {
+            background-color: #0f3460;
+            border-left: 3px solid #7b8cde;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .tip-box strong {
+            color: #7b8cde;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background-color: #2d1b3d;
+            border-left: 3px solid #e94560;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .warning-box strong {
+            color: #e94560;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            color: #8892b0;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        .final-note {
+            background-color: #0f3460;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .final-note strong {
+            color: #7b8cde;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Домашние задания по курсу Искусственный Интеллект</h1>
+
+        <div class="homework-item">
+            <div class="homework-header" onclick="toggleHomework(this)">
+                <span class="homework-title">Домашнее задание №1: Создание визитки/резюме сайта через ИИ</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="homework-content">
+                <div class="section">
+                    <div class="section-title">Задание:</div>
+                    <ol>
+                        <li><strong>Создайте концепт/макет</strong> вашего резюме или визитки-сайта в Figma (достаточно одного экрана). Если нет доступа к Figma — сделайте набросок на бумаге, в Paint или просто опишите структуру словами для нейросети.</li>
+                        
+                        <li><strong>Сгенерируйте код сайта</strong> (HTML, CSS, JS) через любую удобную нейронку (ChatGPT, DeepSeek, Qwen, Claude и т.д.).
+                            <div class="tip-box">
+                                <strong>Совет:</strong>
+                                Вы можете попросить ИИ объединить все файлы в один HTML-файл для удобства.
+                            </div>
+                        </li>
+                        
+                        <li><strong>Проверьте результат:</strong> убедитесь, что файл index.html открывается в браузере и всё выглядит адекватно. Выкладывать в интернет пока не нужно.</li>
+                    </ol>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Важные технические нюансы:</div>
+                    
+                    <div class="warning-box">
+                        <strong>Работа с картинками:</strong>
+                        <ul>
+                            <li><strong>Если работаете через ChatGPT:</strong> можно загрузить свои картинки и попросить собрать архив, где все фото лежат в отдельной папке (например, assets или images), а в коде уже написаны правильные пути к ним.</li>
+                            
+                            <li><strong>Если используете DeepSeek, Qwen и другие текстовые модели:</strong> они не умеют сами собирать папки с картинками. В этом случае создайте папку для сайта на своем компьютере, закиньте туда свои фото, напишите нейросети их точные названия (например: avatar.jpg, tovar1.png) и попросите прописать пути к ним в коде.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>Если возникли проблемы:</strong>
+                        <ul>
+                            <li>Если сайт "поехал", не подгрузились картинки или непонятно, как открывать файлы — не страшно!</li>
+                            <li>Можете написать в группу или мне в личные сообщения — разберемся и поправим.</li>
+                            <li>Либо разберем ваши проекты на следующей паре.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="final-note">
+                    <strong>Что сдать в итоге (на выбор):</strong>
+                    <ul>
+                        <li>ZIP-архив с папкой проекта</li>
+                        <li>Скриншот результата</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleHomework(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            content.classList.toggle('active');
+            
+            if (content.classList.contains('active')) {
+                icon.textContent = '▲';
+            } else {
+                icon.textContent = '▼';
+            }
+        }
+    </script>
+</body>
+</html>
