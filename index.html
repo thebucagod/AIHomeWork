@@ -5,227 +5,250 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Домашние задания по курсу Искусственный Интеллект</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1a1a2e;
-            color: #e0e0e0;
             line-height: 1.6;
-            padding: 20px;
-        }
-
-        .container {
+            color: #333;
             max-width: 900px;
             margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
         }
-
         h1 {
             text-align: center;
-            color: #7b8cde;
-            margin-bottom: 40px;
-            font-size: 2em;
-            font-weight: 500;
-            letter-spacing: 1px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
         }
-
-        .homework-item {
-            background-color: #16213e;
+        .assignment {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
             border-radius: 8px;
-            margin-bottom: 20px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-
-        .homework-header {
-            padding: 20px 25px;
+        details {
             cursor: pointer;
+        }
+        summary {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2980b9;
+            outline: none;
+            list-style: none; /* Убирает стандартный треугольник в некоторых браузерах */
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background-color 0.3s ease;
         }
-
-        .homework-header:hover {
-            background-color: #1f2d4a;
+        summary::-webkit-details-marker {
+            display: none; /* Убирает стандартный треугольник в Chrome/Safari */
         }
-
-        .homework-title {
-            font-size: 1.3em;
-            color: #a8b2d1;
-            font-weight: 500;
+        summary::after {
+            content: '+';
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #16a085;
         }
-
-        .toggle-icon {
-            font-size: 1.5em;
-            color: #7b8cde;
-            transition: transform 0.3s ease;
+        details[open] summary::after {
+            content: '-';
         }
-
-        .homework-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.4s ease;
-            padding: 0 25px;
-        }
-
-        .homework-content.active {
-            max-height: 2000px;
-            padding: 20px 25px 25px;
-        }
-
-        .section {
-            margin-bottom: 25px;
-        }
-
-        .section-title {
-            color: #7b8cde;
-            font-size: 1.1em;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
-
-        ol {
-            list-style-position: inside;
-            padding-left: 10px;
-        }
-
-        li {
-            margin-bottom: 12px;
-            color: #ccd6f6;
-        }
-
-        .tip-box {
-            background-color: #0f3460;
-            border-left: 3px solid #7b8cde;
-            padding: 15px 20px;
-            margin: 15px 0;
-            border-radius: 0 5px 5px 0;
-        }
-
-        .tip-box strong {
-            color: #7b8cde;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .warning-box {
-            background-color: #2d1b3d;
-            border-left: 3px solid #e94560;
-            padding: 15px 20px;
-            margin: 15px 0;
-            border-radius: 0 5px 5px 0;
-        }
-
-        .warning-box strong {
-            color: #e94560;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .info-text {
-            color: #8892b0;
-            font-size: 0.95em;
-            margin-top: 10px;
-        }
-
-        ul {
-            list-style-type: disc;
-            padding-left: 20px;
-        }
-
-        ul li {
-            margin-bottom: 8px;
-        }
-
-        .final-note {
-            background-color: #0f3460;
-            padding: 15px 20px;
-            border-radius: 5px;
+        .content-wrapper {
             margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
         }
-
-        .final-note strong {
-            color: #7b8cde;
+        h3 {
+            color: #16a085;
+            margin-bottom: 10px;
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .tip {
+            background-color: #e8f6f3;
+            border-left: 5px solid #1abc9c;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .warning {
+            background-color: #fef9e7;
+            border-left: 5px solid #f1c40f;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Домашние задания по курсу Искусственный Интеллект</h1>
 
-        <div class="homework-item">
-            <div class="homework-header" onclick="toggleHomework(this)">
-                <span class="homework-title">Домашнее задание №1: Создание визитки/резюме сайта через ИИ</span>
-                <span class="toggle-icon">▼</span>
+    <h1>Домашние задания по курсу Искусственный Интеллект</h1>
+
+    <!-- Домашнее задание №1 -->
+    <div class="assignment">
+        <details>
+            <summary>Домашнее задание №1: Создание визитки/резюме сайта через ИИ</summary>
+            <div class="content-wrapper">
+                <h3>Задание:</h3>
+                <ol>
+                    <li>Создайте концепт/макет вашего резюме или визитки-сайта в Figma (достаточно одного экрана). Если нет доступа к Figma — сделайте набросок на бумаге, в Paint или просто опишите структуру словами для нейросети.</li>
+                    <li>Сгенерируйте код сайта (HTML, CSS, JS) через любую удобную нейронку (ChatGPT, DeepSeek, Qwen, Claude и т.д.).</li>
+                </ol>
+
+                <div class="tip">
+                    <strong>Совет:</strong> Вы можете попросить ИИ объединить все файлы в один HTML-файл для удобства.
+                </div>
+
+                <p><strong>Проверьте результат:</strong> убедитесь, что файл <code>index.html</code> открывается в браузере и всё выглядит адекватно. Выкладывать в интернет пока не нужно.</p>
+
+                <h3>Важные технические нюансы: Работа с картинками:</h3>
+                <ul>
+                    <li><strong>Если работаете через ChatGPT:</strong> можно загрузить свои картинки и попросить собрать архив, где все фото лежат в отдельной папке (например, <code>assets</code> или <code>images</code>), а в коде уже написаны правильные пути к ним.</li>
+                    <li><strong>Если используете DeepSeek, Qwen и другие текстовые модели:</strong> они не умеют сами собирать папки с картинками. В этом случае создайте папку для сайта на своем компьютере, закиньте туда свои фото, напишите нейросети их точные названия (например: <code>avatar.jpg</code>, <code>tovar1.png</code>) и попросите прописать пути к ним в коде.</li>
+                </ul>
+
+                <div class="warning">
+                    <strong>Если возникли проблемы:</strong><br>
+                    Если сайт "поехал", не подгрузились картинки или непонятно, как открывать файлы — не страшно!<br>
+                    Можете написать в группу или мне в личные сообщения — разберемся и поправим.<br>
+                    Либо разберем ваши проекты на следующей паре.
+                </div>
+
+                <h3>Что сдать в итоге (на выбор):</h3>
+                <ul>
+                    <li>ZIP-архив с папкой проекта</li>
+                    <li>Скриншот результата</li>
+                </ul>
             </div>
-            <div class="homework-content">
-                <div class="section">
-                    <div class="section-title">Задание:</div>
-                    <ol>
-                        <li><strong>Создайте концепт/макет</strong> вашего резюме или визитки-сайта в Figma (достаточно одного экрана). Если нет доступа к Figma — сделайте набросок на бумаге, в Paint или просто опишите структуру словами для нейросети.</li>
-                        
-                        <li><strong>Сгенерируйте код сайта</strong> (HTML, CSS, JS) через любую удобную нейронку (ChatGPT, DeepSeek, Qwen, Claude и т.д.).
-                            <div class="tip-box">
-                                <strong>Совет:</strong>
-                                Вы можете попросить ИИ объединить все файлы в один HTML-файл для удобства.
-                            </div>
-                        </li>
-                        
-                        <li><strong>Проверьте результат:</strong> убедитесь, что файл index.html открывается в браузере и всё выглядит адекватно. Выкладывать в интернет пока не нужно.</li>
-                    </ol>
-                </div>
-
-                <div class="section">
-                    <div class="section-title">Важные технические нюансы:</div>
-                    
-                    <div class="warning-box">
-                        <strong>Работа с картинками:</strong>
-                        <ul>
-                            <li><strong>Если работаете через ChatGPT:</strong> можно загрузить свои картинки и попросить собрать архив, где все фото лежат в отдельной папке (например, assets или images), а в коде уже написаны правильные пути к ним.</li>
-                            
-                            <li><strong>Если используете DeepSeek, Qwen и другие текстовые модели:</strong> они не умеют сами собирать папки с картинками. В этом случае создайте папку для сайта на своем компьютере, закиньте туда свои фото, напишите нейросети их точные названия (например: avatar.jpg, tovar1.png) и попросите прописать пути к ним в коде.</li>
-                        </ul>
-                    </div>
-
-                    <div class="tip-box">
-                        <strong>Если возникли проблемы:</strong>
-                        <ul>
-                            <li>Если сайт "поехал", не подгрузились картинки или непонятно, как открывать файлы — не страшно!</li>
-                            <li>Можете написать в группу или мне в личные сообщения — разберемся и поправим.</li>
-                            <li>Либо разберем ваши проекты на следующей паре.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="final-note">
-                    <strong>Что сдать в итоге (на выбор):</strong>
-                    <ul>
-                        <li>ZIP-архив с папкой проекта</li>
-                        <li>Скриншот результата</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+        </details>
     </div>
 
-    <script>
-        function toggleHomework(header) {
-            const content = header.nextElementSibling;
-            const icon = header.querySelector('.toggle-icon');
-            
-            content.classList.toggle('active');
-            
-            if (content.classList.contains('active')) {
-                icon.textContent = '▲';
-            } else {
-                icon.textContent = '▼';
-            }
-        }
-    </script>
+    <!-- Домашнее задание №2 -->
+    <div class="assignment">
+        <details>
+            <summary>Домашнее задание №2: Создание Telegram-бота с n8n и Groq</summary>
+            <div class="content-wrapper">
+                <h3>Цель:</h3>
+                <p>Настроить автоматизированный workflow в n8n, который позволит взаимодействовать с простым ИИ-агентом через Telegram.</p>
+
+                <h3>Шаг 1: Подготовка аккаунтов и инструментов</h3>
+                <ol>
+                    <li><strong>Регистрация в сервисах:</strong>
+                        <ul>
+                            <li>Зарегистрируйтесь на платформе <a href="https://n8n.io/" target="_blank">n8n</a>.</li>
+                            <li>Зарегистрируйтесь на платформе <a href="https://console.groq.com/" target="_blank">Groq</a> для получения доступа к языковым моделям.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Создание Telegram-бота:</strong>
+                        <ul>
+                            <li>Откройте Telegram и найдите официального бота <strong>@BotFather</strong>.</li>
+                            <li>Напишите ему команду <code>/newbot</code>.</li>
+                            <li>Придумайте имя и уникальный юзернейм для бота.</li>
+                            <li><strong>Сохраните полученный API Token</strong> (он понадобится для настройки).</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3>Шаг 2: Настройка Workflow в n8n</h3>
+                <p>Создайте новый workflow в n8n и добавьте следующие ноды, соединив их последовательно:</p>
+                <ol>
+                    <li>Telegram Trigger (Триггер)</li>
+                    <li>AI Agent (Агент)</li>
+                    <li>Groq Chat Model (Модель языка)</li>
+                    <li>Simple Memory (Память контекста)</li>
+                    <li>Telegram Send Message (Отправка ответа)</li>
+                </ol>
+                
+                <img src="assets/tg_workflow.png" alt="Схема воркфлоу в n8n">
+                <div class="caption">Рис. 1. Общая схема расположения нод в workflow</div>
+
+                <h3>Шаг 3: Детальная настройка нод</h3>
+
+                <h4>1. Нода: Telegram Trigger</h4>
+                <ul>
+                    <li>Нажмите на ноду для настройки.</li>
+                    <li>В разделе <strong>Credential</strong> выберите создание новых учетных данных.</li>
+                    <li>В поле <strong>Access Token</strong> вставьте API-ключ, полученный от @BotFather.</li>
+                </ul>
+                <img src="assets/trigger.png" alt="Настройка Telegram Trigger">
+                <div class="caption">Рис. 2. Вставка API токена в Telegram Trigger</div>
+
+                <h4>2. Нода: Groq Chat Model</h4>
+                <ul>
+                    <li>Подключите эту ноду к агенту.</li>
+                    <li>Создайте новые учетные данные для Groq. Для этого перейдите на сайт Groq, в раздел API Keys, и нажмите <strong>"Generate API Key"</strong>. Скопируйте ключ и вставьте его в настройки ноды.</li>
+                    <li>В поле <strong>Model</strong> выберите доступную модель (например, <code>llama-3.3-70b-versatile</code> или аналогичную).</li>
+                    <li><strong>Важно:</strong> Откройте раздел <strong>Settings</strong> -> <strong>Notes</strong> (или System Prompt) и добавьте инструкцию для ограничения длины ответа, чтобы экономить лимиты:
+                        <br><em>"Отвечай кратко, не более 30-50 символов."</em>
+                    </li>
+                </ul>
+                <img src="assets/Groq_node.png" alt="Настройка Groq Node">
+                <div class="caption">Рис. 3. Настройка модели Groq и ограничение длины ответа</div>
+
+                <h4>3. Нода: AI Agent</h4>
+                <ul>
+                    <li>В поле <strong>Source for Prompt</strong> выберите опцию <strong>Define below</strong>.</li>
+                    <li>В поле <strong>Prompt</strong> перетащите тег <code>text</code> из панели входных данных справа (раздел Input, элемент <code>Aa text</code>). Это обеспечит передачу текста сообщения от пользователя в промпт.</li>
+                    <li>Подключите к агенту ноды <strong>Groq Chat Model</strong> и <strong>Simple Memory</strong>.</li>
+                </ul>
+                <img src="assets/Agent_node.png" alt="Настройка AI Agent">
+                <div class="caption">Рис. 4. Настройка промпта агента</div>
+
+                <h4>4. Нода: Simple Memory</h4>
+                <ul>
+                    <li>Эта нода отвечает за хранение контекста беседы.</li>
+                    <li>Для привязки идентификатора пользователя перетащите тег <code>id</code> из раздела входных данных чата (раздел Chat).</li>
+                </ul>
+                <img src="assets/chat_node.png" alt="Настройка памяти и ID чата">
+                <div class="caption">Рис. 5. Использование тега ID для идентификации пользователя</div>
+
+                <h4>5. Нода: Telegram Send Message</h4>
+                <ul>
+                    <li>Эта нода отправляет ответ обратно в Telegram.</li>
+                    <li>В поле <strong>Chat ID</strong> перетащите тег <code>id</code> из раздела входных данных чата (чтобы ответить именно тому пользователю, который написал).</li>
+                    <li>В поле <strong>Text</strong> перетащите тег <code>output</code> (или <code>Aa output</code>) из выходных данных агента.</li>
+                </ul>
+                <img src="assets/sent_a_text_mes.png" alt="Настройка отправки сообщения">
+                <div class="caption">Рис. 6. Настройка отправки ответа в Telegram</div>
+
+                <h3>Шаг 4: Запуск и тестирование</h3>
+                <ol>
+                    <li>Нажмите кнопку <strong>Activate</strong> (или <strong>Public</strong>) в правом верхнем углу интерфейса n8n, чтобы запустить workflow.</li>
+                    <li>Откройте своего бота в Telegram.</li>
+                    <li>Напишите любое сообщение (например, "Привет").</li>
+                    <li>Бот должен ответить кратко, согласно настроенным ограничениям.</li>
+                </ol>
+
+                <h3>Что сдать в итоге:</h3>
+                <ul>
+                    <li>Скриншот вашего готового workflow в n8n со всеми соединенными нодами.</li>
+                    <li>Скриншот переписки с ботом в Telegram, демонстрирующий его работу.</li>
+                </ul>
+            </div>
+        </details>
+    </div>
+
 </body>
 </html>
